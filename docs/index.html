@@ -16,7 +16,7 @@
 <header class="topbar">
   <a class="brand" href="#top" aria-label="PlayForge home"><span class="logo" aria-hidden="true"></span><span>PLAYFORGE</span></a>
   <nav class="hudNav" aria-label="Main">
-    <a href="#genres">Library</a><a href="#easy">Create</a><a href="#ai">AI Forge</a>
+    <a href="#forge">✨ Make</a><a href="#genres">Library</a><a href="#easy">Create</a><a href="#ai">AI Forge</a>
     <a href="#brain">Game Brain</a><a href="#library">My Games</a>
   </nav>
   <div class="topTools">
@@ -32,6 +32,97 @@
 </header>
 
 <main id="top" class="wrap">
+
+  <!-- KEYWORD FORGE: first screen. Say a word, get a whole game website. -->
+  <section id="forge" class="kwGate" aria-label="Make your game">
+    <img class="kwGateBg" src="assets/media-generation-cinematic-video-game-screensho-0-1c368201-9d31-473b-94c8-7e49c7fa116c.webp" alt="" aria-hidden="true" fetchpriority="high" onerror="this.classList.add('heroBgMissing')">
+    <div class="kwGateShade" aria-hidden="true"></div>
+    <div class="kwGateInner">
+      <p class="eyebrow kwEyebrow">PLAYFORGE · AGES 5–110 · WHOLE WORLD · NO LOGIN</p>
+      <h1 class="kwAsk">What game<br>do you want?</h1>
+      <p class="kwSub">Say one word. We build your whole game website.
+        <span lang="hi">एक शब्द बोलो, तुम्हारा गेम बन जाएगा।</span></p>
+      <form id="kwForm" class="kwForm" autocomplete="off">
+        <label class="sr" for="kwInput">Your game keyword</label>
+        <input id="kwInput" type="text" maxlength="80" enterkeyhint="go"
+          placeholder="makeup dress · car racing · science puzzles…">
+        <button class="kwMic" id="kwMic" type="button" aria-label="Speak your game">🎤</button>
+        <button class="kwBuild" id="kwBuildBtn" type="submit">✨ BUILD MY GAME</button>
+      </form>
+      <div class="kwChips" id="kwChips" role="group" aria-label="Tap a picture"></div>
+      <div class="kwGateTools">
+        <button class="pill" id="kwListen" type="button">🔊 Listen</button>
+        <button class="pill" id="kwSurprise" type="button">🎲 Surprise me</button>
+        <a class="pill kwBrowse" href="#genres">🎮 See all games ↓</a>
+      </div>
+      <p class="kwMsg" id="kwMsg" aria-live="polite"></p>
+      <div class="kwBuilding" id="kwBuilding" hidden aria-live="polite">
+        <div class="kwBuildBar"><i id="kwBuildFill"></i></div>
+        <p id="kwBuildStep">Making your world…</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GENERATED GAME PAGE: a whole new website per keyword (hash route) -->
+  <section id="kwPage" class="kwPage" hidden aria-label="Your generated game">
+    <div class="kwCover" id="kwCover"></div>
+    <div class="kwPageInner">
+      <div class="kwPageHead">
+        <div>
+          <p class="eyebrow" id="kwGenre">YOUR GAME</p>
+          <h2 id="kwTitle">Game</h2>
+          <p class="kwSub2" id="kwSubtitle"></p>
+          <p class="note" id="kwHow"></p>
+        </div>
+        <div class="kwChar" id="kwChar"></div>
+      </div>
+      <div class="kwHud" id="kwHud"></div>
+      <div class="btnRow pad">
+        <button class="btn primary big" id="kwPlayBtn" type="button">▶ PLAY NOW</button>
+        <button class="btn big" id="kwShareBtn" type="button">🔗 Share this game</button>
+        <button class="btn big" id="kwDeployBtn" type="button">⬇ Deploy: export website</button>
+        <button class="btn big" id="kwSaveBtn" type="button">💾 Save</button>
+        <button class="btn big ghost" id="kwNewBtn" type="button">✨ Make another</button>
+      </div>
+      <p class="msg" id="kwPageMsg" aria-live="polite"></p>
+      <div id="kwPlaySlot" class="kwPlaySlot"></div>
+
+      <details class="connectBox kwToolsBox" open>
+        <summary>🛠️ Creator tools — change your rules</summary>
+        <div class="grid2">
+          <label>Game name<input id="kwName" maxlength="48"></label>
+          <label>Difficulty<select id="kwDiff">
+            <option value="easy">😊 Easy</option><option value="normal">🙂 Normal</option>
+            <option value="hard">🔥 Hard</option></select></label>
+          <label>World / setting<select id="kwSetting"></select></label>
+          <label>Time (seconds)<input id="kwTime" type="number" min="30" max="300" step="10"></label>
+          <label>Win target (points)<input id="kwTarget" type="number" min="100" max="5000" step="50"></label>
+          <label>Enemies<input id="kwEnemies" type="number" min="0" max="24"></label>
+          <label>Health / lives<input id="kwHealth" type="number" min="1" max="9"></label>
+          <label>New world seed<input id="kwSeed" type="number" min="1" max="999999"></label>
+        </div>
+        <div class="btnRow">
+          <button class="btn primary" id="kwApplyBtn" type="button">Apply my rules &amp; rebuild page</button>
+          <button class="btn" id="kwRandomBtn" type="button">🎲 New random world</button>
+        </div>
+      </details>
+
+      <details class="connectBox kwToolsBox">
+        <summary>🎨 AI Image Forge — photoreal cover for this game</summary>
+        <p class="note">Your cover above is painted locally by PlayForge (layered cinematic art, works offline).
+          For a photoreal GTA-style cover: copy this prompt into your image AI
+          (Gemini / Imagen, ChatGPT, Midjourney…), then import the picture back.
+          It stays on your device.</p>
+        <label>Image prompt<textarea id="kwImagePrompt" rows="4"></textarea></label>
+        <div class="btnRow">
+          <button class="btn primary" id="kwCopyPrompt" type="button">📋 Copy prompt for image AI</button>
+          <label class="btn fileBtn">⬆ Import AI cover<input id="kwImageImport" type="file" accept="image/*" hidden></label>
+          <button class="btn" id="kwResetCover" type="button">↺ Painted cover</button>
+        </div>
+      </details>
+    </div>
+  </section>
+
   <!-- HERO -->
   <section class="hero">
     <img class="heroBg" id="heroBg" src="assets/media-generation-cinematic-video-game-screensho-0-1c368201-9d31-473b-94c8-7e49c7fa116c.webp" alt="" aria-hidden="true" fetchpriority="high" onerror="this.classList.add('heroBgMissing')">
@@ -295,5 +386,7 @@
 <script src="genres.js"></script>
 <script src="genre-app.js"></script>
 <script src="app.js"></script>
+<script src="keyword.js"></script>
+<script src="keyword-app.js"></script>
 </body>
 </html>

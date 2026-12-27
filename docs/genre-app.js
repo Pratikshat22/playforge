@@ -231,7 +231,7 @@ function openStage(opts){
   seed:Number($g('toolSeed').value)||42}));
  $g('gBest').textContent='Best '+(localStorage.getItem(bestKey(opts.engine+'-'+opts.sub))||0);
  hud(0,null,'Ready');gmsg('');
- stage.scrollIntoView({behavior:'smooth'});
+ if(!window.__pfEmbedded)stage.scrollIntoView({behavior:'smooth'});
  const fn=ENGINES[opts.engine]||ENGINES.platform;
  fn(opts);
 }
@@ -283,7 +283,7 @@ function platformLaunch(template,theme){
  set('f_template',template);if(theme)set('f_theme',theme);
  set('f_name',current.title);
  document.getElementById('startBtn').click();
- document.getElementById('play').scrollIntoView({behavior:'smooth'});
+ if(!window.__pfEmbedded)document.getElementById('play').scrollIntoView({behavior:'smooth'});
  hud(0,null,'Playing below');
  gmsg(mascot(current.engine).name+' launched '+current.title+' in the Play arena below. Arrows / touch to move, X to shoot.');
 }
@@ -1205,3 +1205,6 @@ renderPicker();renderWorldMap();renderLibrary();
   else openPortal(fromHash.genre,fromHash.genre);
  }
 })();
+
+/* Keyword Forge hook: open any engine inside a generated game page. */
+window.PlayForgePortal={openPortal,openCreator,openStage,mascotSVG,coverArt,mascot,stopStage};

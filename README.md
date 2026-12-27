@@ -4,6 +4,31 @@ A no-code game creation studio for the **whole world**: people who never
 attended school, kids, grandparents, every language, every country.
 No login to play or create. Pictures first, words second, voice always.
 
+## Keyword Forge — say a word, get a whole game website (first screen)
+Opening PlayForge asks one thing over a full-screen cinematic cover:
+**"What game do you want?"** Type, speak (🎤), or tap a picture chip —
+`makeup dress`, `car racing`, `knowledge science puzzles`, `hunting`,
+`space shooter` — and PlayForge builds an **entire new game page** and
+takes you there: unique title, character, painted cinematic cover,
+interface colours, HUD, rules, and a playable engine matched to the
+keyword (fashion studio, racing, science quiz, hunting, shooting,
+cooking, farming, brain, adventure…). Unknown words still build a
+sensible custom game. Modifiers work too: `hard pink car racing`,
+`ocean adventure`, `120 seconds, 5 health`, Hinglish (`sajna kapde`,
+`gadi race`, `shikar`).
+
+- **Shareable route**: `#/g/<slug>/<code>` rebuilds the exact game page
+  for anyone in the world opening the link
+- **Creator tools on the page**: rename, difficulty, setting, time,
+  target, enemies, health, seed — apply and the page rebuilds
+- **Deploy**: export one standalone `.html` file — your whole game
+  website, playable anywhere, no server
+- **AI Image Forge per game**: painted local cover by default (layered
+  SVG cinematic scene, offline); copy the photoreal prompt into your
+  image AI (Gemini/Imagen, ChatGPT, Midjourney) and import the picture
+  back as the cover. Honest: PlayForge does not fake photoreal
+  generation — that part is your connected AI.
+
 ## Age-free Easy mode (default)
 Three taps, no reading needed:
 1. 🖼️ Pick a world picture (Neon City, Cyber Desert, Mystic Forest,
