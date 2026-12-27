@@ -389,3 +389,36 @@ body{background:#04040c}
  .shelfRow{grid-auto-columns:minmax(264px,86vw)}
  .hudNav{display:none}
 }
+
+/* ===== Cinematic hero cover + AI Image Forge ===== */
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:32px;
+ margin-top:22px;padding:clamp(34px,6vw,72px) clamp(20px,4.5vw,54px);
+ border:1px solid rgba(255,255,255,.18);min-height:min(78vh,720px);
+ background:linear-gradient(120deg,#1b1035,#3b0764 48%,#831843)}
+.heroBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+ object-position:center 42%;z-index:-2}
+.heroBgMissing{display:none}
+.heroShade{position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(90deg,rgba(3,3,14,.88) 0%,rgba(3,3,14,.62) 42%,rgba(3,3,14,.08) 78%),
+ linear-gradient(0deg,rgba(3,3,14,.78),transparent 46%)}
+.heroText,.hero .heroCard{position:relative;z-index:1}
+.heroText{text-shadow:0 3px 24px rgba(0,0,0,.65)}
+.hero .sub{color:#eef2ff}
+.hero .heroCard{background:rgba(4,4,16,.62);backdrop-filter:blur(14px);
+ border-color:rgba(255,255,255,.28)}
+.imageForge{overflow:hidden}
+.imageForgeGrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+ gap:28px;align-items:center}
+.imageForgePreview{margin:0;border-radius:22px;overflow:hidden;
+ border:1px solid rgba(255,255,255,.2);background:linear-gradient(140deg,#312e81,#831843);
+ box-shadow:0 28px 70px rgba(0,0,0,.5)}
+.imageForgePreview img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.imageForgePreview figcaption{padding:12px 16px;font-weight:800;color:#dbe4ff;
+ background:rgba(0,0,0,.45)}
+.fileBtn{display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+@media(max-width:920px){
+ .hero{min-height:0;padding:38px 20px 24px}
+ .heroBg{object-position:62% center}
+ .heroShade{background:linear-gradient(180deg,rgba(3,3,14,.72),rgba(3,3,14,.42) 52%,rgba(3,3,14,.86))}
+ .imageForgeGrid{grid-template-columns:minmax(0,1fr)}
+}

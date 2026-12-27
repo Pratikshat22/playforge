@@ -263,3 +263,33 @@ $('deploySteps').innerHTML=E.DEPLOY_STEPS.map(s=>'<li>'+escapeHtml(s.replace(/^\
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){
  navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
+
+/* AI Image Forge: export prompt, import image from connected AI (honest, local) */
+(function(){
+ const DEFAULT_COVER='assets/media-generation-cinematic-video-game-screensho-0-1c368201-9d31-473b-94c8-7e49c7fa116c.webp';
+ const note=t=>{const el=$('imageForgeMsg');if(el)el.textContent=t;};
+ const copy=$('copyImagePromptBtn');
+ if(copy)copy.onclick=async()=>{
+  const text=$('imagePrompt').value.trim();
+  try{await navigator.clipboard.writeText(text);note('📋 Prompt copied. Paste it into Gemini / Imagen, ChatGPT, Midjourney or your image AI, then import the picture here.');}
+  catch(e){$('imagePrompt').select();note('Select and copy the prompt, paste it into your image AI, then import the picture here.');}
+ };
+ const input=$('imageImport');
+ if(input)input.addEventListener('change',()=>{
+  const file=input.files&&input.files[0];if(!file)return;
+  if(!file.type.startsWith('image/')){note('That file is not an image. Choose a JPG, PNG or WebP cover.');return;}
+  const url=URL.createObjectURL(file);
+  const bg=$('heroBg'),prev=$('imagePreview');
+  if(bg){bg.src=url;bg.classList.remove('heroBgMissing');}
+  if(prev){prev.src=url;prev.classList.remove('heroBgMissing');}
+  note('✅ Your AI cover is live on the hero for this session. It stayed on this device — nothing was uploaded.');
+  document.querySelector('.hero').scrollIntoView({behavior:'smooth',block:'start'});
+ });
+ const reset=$('resetHeroBtn');
+ if(reset)reset.onclick=()=>{
+  const bg=$('heroBg'),prev=$('imagePreview');
+  if(bg){bg.src=DEFAULT_COVER;bg.classList.remove('heroBgMissing');}
+  if(prev){prev.src=DEFAULT_COVER;prev.classList.remove('heroBgMissing');}
+  note('↺ Original cinematic cover restored.');
+ };
+})();

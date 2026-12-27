@@ -34,6 +34,8 @@
 <main id="top" class="wrap">
   <!-- HERO -->
   <section class="hero">
+    <img class="heroBg" id="heroBg" src="assets/media-generation-cinematic-video-game-screensho-0-1c368201-9d31-473b-94c8-7e49c7fa116c.webp" alt="" aria-hidden="true" fetchpriority="high" onerror="this.classList.add('heroBgMissing')">
+    <div class="heroShade" aria-hidden="true"></div>
     <div class="heroText">
       <p class="eyebrow">EVERY GENRE · AGES 5–110 · NO LOGIN · WHOLE WORLD</p>
       <h1 data-i18n="tagline">Make a game. Play it. Share it.</h1>
@@ -151,6 +153,30 @@
       <div class="btnRow"><button class="btn" id="aiConnectBtn" type="button">🔌 Connect my AI &amp; create</button></div>
       <p class="note">Key/endpoint are stored only in this browser (localStorage), never sent anywhere except the endpoint you typed, only when you press Connect.</p>
     </details>
+  </section>
+
+  <!-- AI IMAGE FORGE -->
+  <section id="imageForge" class="panel imageForge">
+    <div class="imageForgeGrid">
+      <div>
+        <p class="eyebrow">AI IMAGE FORGE</p>
+        <h2 class="bigHead">Forge cinematic cover art for your world</h2>
+        <p class="note">The hero cover above was AI-generated. PlayForge does not pretend to generate images by itself: write a prompt here, copy it into your connected image AI (Gemini / Imagen, ChatGPT, Midjourney or any other), then import the picture back and apply it as your hero cover. Your image stays on this device.</p>
+        <label>Image prompt
+          <textarea id="imagePrompt" rows="4">Cinematic video game cover art, golden-hour coastal city, original hero characters in a convertible, photorealistic next-gen game graphics, warm sunlight, shallow depth of field, 16:9 widescreen, no text, no logos</textarea>
+        </label>
+        <div class="btnRow">
+          <button class="btn primary big" id="copyImagePromptBtn" type="button">📋 Copy prompt for image AI</button>
+          <label class="btn big fileBtn">⬆ Import AI image<input id="imageImport" type="file" accept="image/*" hidden></label>
+          <button class="btn big" id="resetHeroBtn" type="button">↺ Reset cover</button>
+        </div>
+        <p class="note" id="imageForgeMsg" aria-live="polite">Tip: ask your AI for 16:9, no text, no logos — covers stay clean and readable.</p>
+      </div>
+      <figure class="imageForgePreview">
+        <img id="imagePreview" src="assets/media-generation-cinematic-video-game-screensho-0-1c368201-9d31-473b-94c8-7e49c7fa116c.webp" alt="AI-generated cinematic game cover preview" loading="lazy" onerror="this.classList.add('heroBgMissing')">
+        <figcaption>Current hero cover · AI-generated</figcaption>
+      </figure>
+    </div>
   </section>
 
   <!-- RAG GAME BRAIN -->
