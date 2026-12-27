@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>PLAYFORGE — Make a game. Play it. Share it. Ages 5 to 110.</title>
+<title>PLAYFORGE — Every genre. Make it. Play it. Ages 5 to 110.</title>
 <meta name="description" content="Age-free no-code game studio for the whole world. Pick a world picture, pick a hero, press play. No login, 9 languages, voice guide, AI co-creator.">
 <meta name="theme-color" content="#07071a">
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,16 +14,13 @@
 <div class="aurora" aria-hidden="true"></div>
 
 <header class="topbar">
-  <a class="brand" href="#top" aria-label="PlayForge home"><span class="logo" aria-hidden="true">▶</span><span>PLAYFORGE</span></a>
-  <nav class="iconNav" aria-label="Main">
-    <a href="#easy" title="Make"><span aria-hidden="true">🎮</span></a>
-    <a href="#ai" title="AI"><span aria-hidden="true">🤖</span></a>
-    <a href="#brain" title="Game Brain"><span aria-hidden="true">🧠</span></a>
-    <a href="#play" title="Play"><span aria-hidden="true">▶️</span></a>
-    <a href="#library" title="My games"><span aria-hidden="true">💾</span></a>
+  <a class="brand" href="#top" aria-label="PlayForge home"><span class="logo" aria-hidden="true"></span><span>PLAYFORGE</span></a>
+  <nav class="hudNav" aria-label="Main">
+    <a href="#genres">Library</a><a href="#easy">Create</a><a href="#ai">AI Forge</a>
+    <a href="#brain">Game Brain</a><a href="#library">My Games</a>
   </nav>
   <div class="topTools">
-    <label class="langWrap"><span aria-hidden="true">🌍</span>
+    <label class="langWrap"><span class="langTag" aria-hidden="true">LANG</span>
       <select id="langSel" aria-label="Language"></select>
     </label>
     <button class="pill" id="voiceBtn" type="button">🔊 <span data-i18n="listen">Listen</span></button>
@@ -38,7 +35,7 @@
   <!-- HERO -->
   <section class="hero">
     <div class="heroText">
-      <p class="eyebrow">🌍 AGES 5 → 110 · NO SCHOOL NEEDED · NO LOGIN</p>
+      <p class="eyebrow">EVERY GENRE · AGES 5–110 · NO LOGIN · WHOLE WORLD</p>
       <h1 data-i18n="tagline">Make a game. Play it. Share it.</h1>
       <p class="sub" data-i18n="noLogin">No login. Free to play and make. Works in every country.</p>
       <div class="stepDots" aria-hidden="true">
@@ -47,8 +44,60 @@
     </div>
     <figure class="heroCard">
       <canvas id="heroCanvas" width="960" height="540" aria-label="Game preview"></canvas>
-      <figcaption><b id="heroTitle">Neon Runner</b><span>👀</span></figcaption>
+      <figcaption><b id="heroTitle">Neon Runner</b><span class="liveTag">LIVE PREVIEW</span></figcaption>
     </figure>
+  </section>
+
+
+  <!-- AAA GENRE LIBRARY -->
+  <section id="genres" class="library">
+    <div class="libHead">
+      <div><p class="eyebrow">GAME LIBRARY</p>
+      <h2 class="libTitle">Every genre. One forge.</h2>
+      <p class="sub">Hunting, shooting, fashion, brain, knowledge, horror, cooking, farming, music, sport, strategy and more — all playable now, all yours to remix.</p></div>
+      <label class="diffWrap">Difficulty
+        <select id="genreDiff"><option value="easy">Easy</option>
+        <option value="normal" selected>Normal</option><option value="hard">Hard</option></select>
+      </label>
+    </div>
+    <div class="libTools">
+      <input id="genreSearch" type="search" placeholder="Search every genre… hunting, RPG, puzzle, fashion, stealth" aria-label="Search genres">
+      <div id="majorChips" class="majorChips" role="group" aria-label="Genre filter"></div>
+    </div>
+    <div class="creatorPicker">
+      <div><p class="eyebrow">CREATE BY GENRE</p><h3>Genre is how it plays. Setting is where it lives.</h3></div>
+      <label>Genre<select id="pickMajor"></select></label>
+      <label>Subgenre<select id="pickSub"></select></label>
+      <label>Setting<select id="pickSetting"></select></label>
+      <button class="btn primary big" id="pickPlay" type="button">Create &amp; Play</button>
+    </div>
+    <div class="worldMapWrap"><p class="eyebrow">WORLD MAP · CHARACTER PORTALS</p>
+      <h3 class="mapTitle">Choose your character. Enter their world.</h3>
+      <div id="worldMap" class="worldMap" aria-label="World map character portals"></div></div>
+    <div id="shelves"></div>
+  </section>
+
+  <!-- GENRE STAGE -->
+  <section id="genreStage" class="stage" hidden>
+    <div class="stageHead">
+      <div><p class="eyebrow" id="stageGenre">GENRE</p><h2 id="stageTitle">Game</h2>
+      <p class="note" id="stageHow"></p></div>
+      <button class="btn ghost" id="stageClose" type="button">← Back to Hub</button>
+    </div>
+    <div class="stageChar" id="stageChar"></div>
+    <div class="stageTools" id="stageTools"></div>
+    <div class="stageHud">
+      <span id="gScore">Score 0</span><span id="gTime">—</span>
+      <span id="gState">Ready</span><span id="gBest">Best 0</span>
+    </div>
+    <div id="stageBody"></div>
+    <div class="btnRow pad">
+      <button class="btn primary big" id="gRestart" type="button">Restart</button>
+      <button class="btn big" id="gSave" type="button">Save to My Games</button>
+      <button class="btn big" id="gShare" type="button">Share link</button>
+      <button class="btn big" id="gExport" type="button">Export JSON</button>
+    </div>
+    <p id="gMsg" class="msg" aria-live="polite"></p>
   </section>
 
   <!-- EASY 3-TAP CREATION (default) -->
@@ -74,7 +123,7 @@
 
   <!-- AI CO-CREATOR -->
   <section id="ai" class="panel">
-    <h2 class="bigHead">🤖 AI Co-Creator</h2>
+    <h2 class="bigHead">AI Co-Creator</h2>
     <label class="sr" for="ideaText">Your idea</label>
     <textarea id="ideaText" rows="3" data-i18n-ph="ideaPh" placeholder="Say your idea…"></textarea>
     <div class="chips" id="ideaChips"></div>
@@ -106,7 +155,7 @@
 
   <!-- RAG GAME BRAIN -->
   <section id="brain" class="panel">
-    <h2 class="bigHead">🧠 RAG Game Brain</h2>
+    <h2 class="bigHead">RAG Game Brain</h2>
     <p class="note">Ask anything. Answers come from built-in guides + guides you add, with sources shown. Today: local RAG on your device. Roadmap: hosted RAG + many LLMs learning from millions of creator games — export training data below to build that bridge.</p>
     <div class="askRow">
       <input id="brainQ" data-i18n-ph="askPh" placeholder="Ask…">
@@ -129,13 +178,13 @@
 
   <!-- TEMPLATES -->
   <section id="templates" class="section">
-    <h2 class="bigHead">🎲 <span data-i18n="templates">Ready games</span></h2>
+    <h2 class="bigHead"><span data-i18n="templates">Ready games</span></h2>
     <div id="templateGrid" class="cardGrid"></div>
   </section>
 
   <!-- PRO STUDIO -->
   <section id="studio" class="section proOnly">
-    <h2 class="bigHead">🛠️ <span data-i18n="studio">Creator Studio</span></h2>
+    <h2 class="bigHead"><span data-i18n="studio">Creator Studio</span></h2>
     <div class="studioGrid">
       <div class="panel">
         <label>Game name<input id="f_name" maxlength="48"></label>
@@ -152,9 +201,9 @@
           <label>Accent colour<input type="color" id="f_accent"></label>
         </div>
         <div id="sliders"></div>
-        <h3>⚖️ Your rules</h3>
+        <h3>Your rules</h3>
         <div id="toggles" class="toggles"></div>
-        <h3>🧱 Level painter <small class="muted">tap cells = platforms</small></h3>
+        <h3>Level painter <small class="muted">tap cells = platforms</small></h3>
         <div id="painter" class="painter"></div>
         <div class="btnRow">
           <button class="btn" id="clearLayout" type="button">🧹 Clear</button>
@@ -162,13 +211,13 @@
         </div>
       </div>
       <aside class="panel">
-        <p class="eyebrow">🎓 CREATOR COACH</p>
+        <p class="eyebrow">CREATOR COACH</p>
         <h3 id="balanceLabel">Balanced</h3>
         <div class="meter"><i id="balanceBar"></i></div>
         <p id="balanceText" class="note"></p>
         <div id="fixes" class="btnRow"></div>
         <div id="guide"></div>
-        <h3>🚀 Deploy checklist</h3>
+        <h3>Deploy checklist</h3>
         <ol id="deploySteps" class="deploy"></ol>
       </aside>
     </div>
@@ -176,7 +225,7 @@
 
   <!-- PLAY -->
   <section id="play" class="section">
-    <h2 class="bigHead">▶️ <span id="playTitle">Your game</span></h2>
+    <h2 class="bigHead"><span id="playTitle">Your game</span></h2>
     <div class="playWrap">
       <canvas id="game" width="960" height="540" aria-label="Playable game"></canvas>
       <div class="hud">
@@ -206,17 +255,19 @@
 
   <!-- LIBRARY -->
   <section id="library" class="section">
-    <h2 class="bigHead">💾 <span data-i18n="myGames">My games</span></h2>
+    <h2 class="bigHead"><span data-i18n="myGames">My games</span></h2>
     <div id="libraryGrid" class="cardGrid"></div>
   </section>
 
   <section class="panel vision">
-    <h2>🌍 One forge for the whole world</h2>
+    <h2>One forge for the whole world</h2>
     <p>Ages 5 to 110. School or no school. Any language, any country, no login, slow internet friendly, installable offline. Today: rich 2.5D games, local AI co-creator, local RAG Game Brain, connectors for any LLM. Roadmap: hosted RAG over millions of creator games, many LLMs creating together, 3D worlds, multiplayer, marketplace, mobile publishing. Honest limit: not GTA-level realism yet — it is the fastest way for anyone on Earth to ship a playable game today.</p>
   </section>
 </main>
-<footer>PLAYFORGE · 🎮 Make · ▶ Play · 🌍 Share · Ages 5–110</footer>
+<footer>PLAYFORGE · Make · Play · Share · Ages 5–110 · Every genre</footer>
 <script src="engine.js"></script>
+<script src="genres.js"></script>
+<script src="genre-app.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

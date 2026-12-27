@@ -40,19 +40,39 @@ Honest scope: today the AI parser and RAG run **locally on your device**
 (no fake cloud claims). Roadmap: hosted RAG over millions of creator games,
 many LLMs creating together, AI level/art generation.
 
+## Every genre + character portals
+Genre = gameplay interaction, not setting. Setting is chosen separately.
+**16 featured worlds**: hunting, shooting, girls fashion/makeup studio, brain
+puzzle, knowledge quiz, racing, platform, survival horror, cooking, farming,
+music rhythm, sports penalty, tower defence, city/shop sim, cards, drawing.
+**Full taxonomy**: 10 major genres (Action, Action-Adventure, Adventure,
+Puzzle, RPG, Simulation, Strategy, Sports, MMO-style, Creative & Life),
+54 subgenres (FPS/TPS/hero/light-gun/shmup, fighting, beat-'em-up, stealth,
+battle royale, breakout, logic/physics/programming/hidden-object/reveal/
+tile-matching, action/CRPG/MMORPG-style/roguelike/tactical/sandbox RPG,
+dungeon crawl, monster-taming…) — every subgenre maps to a playable engine
+(32 engines), with library search, major-genre filters, subgenre shelves,
+and a creator picker: genre + subgenre + setting + difficulty + seed.
+**Character portals**: each genre has its own mascot hero on a world map;
+clicking a character opens that game's own app shell — unique colours,
+typography feel, HUD, controls, rules and creator tools — with Back to Hub.
+AAA launcher UI: cinematic hero, cover-art shelves with hover lift, HUD nav.
+MMO-style modes are honestly simulated locally (bots + feed), not real
+multiplayer yet. Browser 2.5D, not GTA-level realism.
+
 ## Play + deploy
-5 playable templates, 5 themes, rules (double jump, shield, boss, night,
-hardcore), level painter, balance coach, keyboard + touch, HUD, win/lose.
-Deploy: save to My Games, copy share link, export standalone HTML,
-deploy checklist in Pro mode.
+Plus the original 5 platform templates, 5 themes, rules (double jump, shield,
+boss, night, hardcore), level painter, balance coach, keyboard + touch, HUD,
+win/lose. Every genre game: score, win/lose, restart, difficulty/rules tools,
+save to My Games, share link, export JSON.
 
 ## Run
 ```bash
 cd ~/workspace/projects/playforge
 python3 -m http.server 8000 --directory docs
 # open http://localhost:8000
-node --check docs/engine.js && node --check docs/app.js
-node tests/engine.test.js
+node --check docs/engine.js && node --check docs/genres.js && node --check docs/genre-app.js && node --check docs/app.js
+node tests/engine.test.js && node tests/genres.test.js
 ```
 
 ## Honest limits
