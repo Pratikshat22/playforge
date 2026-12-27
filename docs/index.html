@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PLAYFORGE — Make. Play. Deploy your game.</title><meta name="description" content="No-code game creation studio. Make your own game, set your rules, play instantly, share and export.">
+<link rel="stylesheet" href="styles.css"></head><body>
+<div class="aurora"></div>
+<header class="nav"><a class="brand" href="#"><span class="logo">P</span> PLAYFORGE</a>
+<nav><a href="#templates">Templates</a><a href="#studio">Creator Studio</a><a href="#play">Play</a><a href="#library">My Games</a></nav>
+<button class="btn primary" id="navPlay">▶ Play now</button></header>
+<main>
+<section class="hero"><div><p class="eyebrow">NO-CODE GAME STUDIO · YOUR RULES · YOUR WORLD</p>
+<h1>Make a game.<br><span>Forge your rules.</span><br>Deploy it to the world.</h1>
+<p class="sub">Pick a template, paint your level, tune gravity, enemies, coins and boss rules — then play instantly and share a link or export a standalone game file. No coding. A creator coach guides every step.</p>
+<div class="cta"><button class="btn primary big" onclick="document.getElementById('studio').scrollIntoView({behavior:'smooth'})">Create my game</button>
+<button class="btn ghost big" id="heroPlay">Play a template</button></div>
+<div class="stats"><div><b>5</b><span>playable templates</span></div><div><b>5</b><span>world themes</span></div><div><b>∞</b><span>rule combinations</span></div><div><b>0</b><span>code required</span></div></div></div>
+<div class="heroCard"><canvas id="heroCanvas" width="960" height="540"></canvas><div class="heroTag"><b id="heroTitle">Neon Runner</b><span>Live preview · rich 2.5D canvas, parallax, particles, glow</span></div></div></section>
+
+<section id="templates" class="section"><div class="head"><p class="eyebrow">START IN SECONDS</p><h2>Template gallery</h2><p>Every template is a real playable game. Remix it into yours.</p></div>
+<div id="templateGrid" class="grid"></div></section>
+
+<section id="studio" class="section"><div class="head"><p class="eyebrow">CREATOR STUDIO</p><h2>Build your world</h2><p>Every slider changes the game live. The coach watches balance so your game feels fair and fun.</p></div>
+<div class="studio">
+<div class="panel editor">
+<label>Game name<input id="f_name" maxlength="48"></label>
+<div class="row"><label>Template<select id="f_template"><option value="runner">Platform Runner</option><option value="arena">Arena Shooter</option><option value="quest">Coin Quest</option><option value="survival">Survival Waves</option><option value="racing">Racing Dodge</option></select></label>
+<label>World theme<select id="f_theme"></select></label></div>
+<div class="row"><label>Hero<select id="f_hero"></select></label><label>Accent colour<input type="color" id="f_accent"></label></div>
+<div id="sliders"></div>
+<h3>Your rules</h3><div id="toggles" class="toggles"></div>
+<h3>Level painter <span class="muted">click cells = platforms</span></h3><div id="painter" class="painter"></div>
+<div class="row"><button class="btn ghost" id="clearLayout">Clear platforms</button><button class="btn ghost" id="randomLayout">Surprise layout</button></div>
+</div>
+<aside class="panel coach"><p class="eyebrow">CREATOR COACH</p><h3 id="balanceLabel">Balanced</h3>
+<div class="meter"><i id="balanceBar"></i></div><p id="balanceText" class="muted"></p><div id="fixes"></div>
+<div id="guide"></div></aside></div></section>
+
+<section id="play" class="section"><div class="head"><p class="eyebrow">PLAY MODE</p><h2 id="playTitle">Your game</h2><p>Keyboard: ← → move · ↑ / Space jump · X shoot · P pause. Touch buttons on mobile.</p></div>
+<div class="playWrap"><canvas id="game" width="960" height="540"></canvas>
+<div class="hud"><span id="hudScore">Score 0</span><span id="hudHealth">♥♥♥</span><span id="hudTime">90s</span><span id="hudState">Ready</span></div>
+<div class="controls"><button class="btn primary" id="startBtn">▶ Start / Restart</button><button class="btn ghost" id="pauseBtn">Pause</button>
+<button class="btn ghost" id="saveBtn">Save game</button><button class="btn ghost" id="shareBtn">Copy share link</button>
+<button class="btn ghost" id="exportBtn">Export HTML game</button></div>
+<div class="touch"><button data-k="left">◀</button><button data-k="jump">▲ Jump</button><button data-k="shoot">● Shoot</button><button data-k="right">▶</button></div>
+<label class="import">Import share code / link<input id="importCode" placeholder="Paste PlayForge code or link"><button class="btn ghost" id="importBtn">Import</button></label>
+<p id="msg" class="msg" aria-live="polite"></p></div></section>
+
+<section id="library" class="section"><div class="head"><p class="eyebrow">MY GAMES</p><h2>Your library</h2><p>Saved on this device. Load, play, share or delete.</p></div>
+<div id="libraryGrid" class="grid"></div></section>
+
+<section class="section vision"><h2>From browser forge to a real game universe</h2>
+<p>Today: rich 2.5D canvas games anyone can make and deploy in minutes. Roadmap: 3D worlds, asset library, multiplayer rooms, creator marketplace, mobile publishing, AI level generation. Honest limit: this MVP is not GTA-level realism — it is the fastest way for a beginner to ship a playable game today.</p></section>
+</main><footer>PLAYFORGE · Make. Play. Deploy. · Games run locally, share codes carry your rules.</footer>
+<script src="engine.js"></script><script src="app.js"></script></body></html>

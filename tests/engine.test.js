@@ -1,0 +1,13 @@
+const assert=require('assert');const E=require('../docs/engine.js');
+assert.strictEqual(E.TEMPLATES.length,5);
+assert.strictEqual(Object.keys(E.THEMES).length,5);
+const c=E.sanitize({name:'My Game',theme:'nope',enemyCount:999,layout:['1:2','bad','15:5']});
+assert.strictEqual(c.theme,'neon');assert.strictEqual(c.enemyCount,24);assert.deepStrictEqual(c.layout,['1:2','15:5']);
+const code=E.encode(c);const back=E.decode(code);assert.strictEqual(back.name,'My Game');assert.strictEqual(back.enemyCount,24);
+assert.strictEqual(E.decode('https://x.test/#g='+code).name,'My Game');
+assert.strictEqual(E.decode('!!!not-a-code!!!'),null);
+const brutal=E.balance({enemyCount:24,enemySpeed:4,health:1,boss:true,hardcore:true,winScore:5000,coinCount:0});
+assert.ok(brutal.score>62);assert.ok(brutal.warnings.length>=2);assert.ok(brutal.fixes.length>=1);
+const fair=E.balance(E.TEMPLATES[0]);assert.ok(fair.score>=0&&fair.score<=100);
+assert.strictEqual(E.guide(E.TEMPLATES[0]).length,6);
+console.log('PlayForge engine tests: all passed');
