@@ -1,37 +1,68 @@
-# PLAYFORGE — Make. Play. Deploy your game.
+# PLAYFORGE — Make a game. Play it. Share it. Ages 5 to 110.
 
-A no-code game creation studio for people who have a game in their head but no coding team.
-Pick a template, set your own rules, paint your level, play instantly, then deploy by share link or exported HTML file. A creator coach guides balance and design step by step.
+A no-code game creation studio for the **whole world**: people who never
+attended school, kids, grandparents, every language, every country.
+No login to play or create. Pictures first, words second, voice always.
 
-## Why this can be big
-Games are the most loved software on Earth, but making one still feels locked behind code, engines and studios. PlayForge removes the first wall: a beginner ships a playable game in minutes, shares it, gets players, then grows into deeper tools. Creator platforms win when creation is easy, distribution is built in, and every shared game recruits new creators.
+## Age-free Easy mode (default)
+Three taps, no reading needed:
+1. 🖼️ Pick a world picture (Neon City, Cyber Desert, Mystic Forest,
+   Space Station, Racing Highway)
+2. 🦸 Pick a hero picture
+3. ▶ Press the big PLAY button
 
-## MVP features
-- 5 playable templates: Platform Runner, Arena Shooter, Coin Quest, Survival Waves, Racing Dodge
-- 5 world themes: Neon City, Cyber Desert, Mystic Forest, Space Station, Racing Highway
-- Creator Studio: hero, colours, gravity, speed, jump, enemies, coins, health, timer, win score
-- Your rules: double jump, shield, boss, night mode, hardcore
-- Level painter grid for custom platforms
-- Creator Coach: balance score, warnings, one-click fixes, 6-step guide
-- Play mode: canvas 2.5D engine, parallax, particles, glow, animated hero/enemies, HUD, pause/restart, win/lose, keyboard + touch
-- Deploy: save to My Games (local), share link/code encoding exact config in URL hash, import code, export standalone HTML
+Plus feeling buttons (😊 Easy · 🙂 Normal · 🔥 Hard · 👹 Boss),
+🔊 voice guide that speaks the steps, and 🎤 speak-your-idea.
+Pro mode keeps the full Creator Studio: sliders, rules, level painter, coach.
+
+## Global access
+- **9 languages**: English, हिंदी, Español, Français, العربية (RTL),
+  Português, বাংলা, اردو (RTL), 中文 — icon-first UI keeps the barrier low
+- **No login**, share links carry the exact game and work in every country
+- **Low bandwidth / offline**: tiny self-contained page, installable PWA
+  (`manifest.webmanifest` + `sw.js` service worker cache)
+- Big type, 52px+ touch targets, aligned grid, mobile + desktop
+
+## AI Co-Creator + Connect other AI
+- Type or speak an idea in simple words → local smart parser builds the game
+  (English + Hindi keywords and more, numbers like "10 enemies, 30 coins")
+- **Connect other AI**: copy the PlayForge prompt into ChatGPT, Gemini,
+  Claude or any LLM, paste its JSON answer back to import the game
+- Optional: your own API endpoint/model/key (stored only in your browser,
+  sent only to your endpoint, only when you press Connect)
+
+## RAG Game Brain
+Ask anything — answers are retrieved from built-in game-design guides plus
+guides you add, with sources shown. Export **training JSONL** (your games +
+guides) to build datasets for LLM fine-tuning / hosted RAG.
+
+Honest scope: today the AI parser and RAG run **locally on your device**
+(no fake cloud claims). Roadmap: hosted RAG over millions of creator games,
+many LLMs creating together, AI level/art generation.
+
+## Play + deploy
+5 playable templates, 5 themes, rules (double jump, shield, boss, night,
+hardcore), level painter, balance coach, keyboard + touch, HUD, win/lose.
+Deploy: save to My Games, copy share link, export standalone HTML,
+deploy checklist in Pro mode.
 
 ## Run
 ```bash
 cd ~/workspace/projects/playforge
 python3 -m http.server 8000 --directory docs
 # open http://localhost:8000
+node --check docs/engine.js && node --check docs/app.js
 node tests/engine.test.js
 ```
 
 ## Honest limits
-This MVP is rich 2D/2.5D canvas, not GTA-level 3D realism. No accounts, multiplayer, asset uploads or payments yet. Share links carry the game config; exported HTML points back to PlayForge with the code embedded.
+Rich 2.5D canvas, not GTA-level 3D realism. No accounts, multiplayer,
+asset uploads or payments yet. Local AI/RAG, not hosted million-LLM yet —
+connectors + JSONL export are the bridge.
 
 ## Roadmap
-1. Asset library: characters, enemies, music, backgrounds, sound effects
-2. Drag-and-drop level editor, story/dialogue builder, quests and checkpoints
-3. AI coach: generate levels, balance from playtests, suggest art direction
-4. Accounts, public gallery, likes, comments, creator profiles
-5. Multiplayer rooms and leaderboards
-6. 3D forge: low-poly worlds, camera, physics, vehicles
-7. Marketplace: sell templates/assets/games; mobile export to Android/iOS
+1. Hosted RAG + multi-LLM co-creation over millions of creator games
+2. More languages, full voice creation, accessibility for every ability
+3. Asset library, drag-and-drop editor, story/quest builder
+4. Accounts, public gallery, creator profiles, marketplace
+5. Multiplayer rooms, leaderboards, 3D forge, mobile publishing

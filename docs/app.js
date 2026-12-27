@@ -13,7 +13,7 @@ function syncForm(){$('f_name').value=cfg.name;$('f_template').value=cfg.templat
 SLIDERS.forEach(([k])=>{$('s_'+k).value=cfg[k];$('o_'+k).textContent=cfg[k];});
 document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',!!cfg[b.dataset.t]));
 document.querySelectorAll('[data-cell]').forEach(b=>b.classList.toggle('on',cfg.layout.includes(b.dataset.cell)));
-$('playTitle').textContent=cfg.name;$('heroTitle').textContent=cfg.name;renderCoach();drawPreview();}
+$('playTitle').textContent=cfg.name;$('heroTitle').textContent=cfg.name;renderCoach();drawPreview();if(window.syncPickers)syncPickers();}
 function readForm(){cfg.name=$('f_name').value;cfg.template=$('f_template').value;cfg.theme=$('f_theme').value;cfg.hero=$('f_hero').value;cfg.accent=$('f_accent').value;
 SLIDERS.forEach(([k])=>cfg[k]=Number($('s_'+k).value));cfg=E.sanitize(cfg);syncForm();}
 function renderCoach(){const b=E.balance(cfg);$('balanceLabel').textContent=b.label+' · '+b.score+'/100';$('balanceBar').style.width=b.score+'%';
@@ -21,10 +21,10 @@ $('balanceText').textContent=b.warnings.join(' ');
 $('fixes').innerHTML=b.fixes.map((f,i)=>`<button class="btn ghost" data-fix="${i}" style="margin:4px 4px 4px 0">Fix: ${f.label}</button>`).join('');
 document.querySelectorAll('[data-fix]').forEach(btn=>btn.onclick=()=>{Object.assign(cfg,b.fixes[+btn.dataset.fix].patch);cfg=E.sanitize(cfg);syncForm();msg('Coach fix applied. Playtest it.');});
 $('guide').innerHTML=E.guide(cfg).map(g=>`<div class="guideItem"><b>${g.title}</b><span>${g.text}</span></div>`).join('');}
-function renderTemplates(){$('templateGrid').innerHTML=E.TEMPLATES.map((t,i)=>`<article class="card"><span class="tag">${E.THEMES[t.theme].name.toUpperCase()}</span><h3>${t.name}</h3><p>${{runner:'Sprint, jump and collect through a neon city.',arena:'Shoot waves in a glowing space arena.',quest:'Explore a mystic forest and hunt every coin.',survival:'Desert waves, rising pressure, boss energy.',racing:'Dodge traffic on a neon highway.'}[t.template]}</p><p class="muted">Enemies ${t.enemyCount} · Coins ${t.coinCount} · Win ${t.winScore}</p><button class="btn primary" data-tpl="${i}">Play & remix</button></article>`).join('');
+function renderTemplates(){$('templateGrid').innerHTML=E.TEMPLATES.map((t,i)=>`<article class="card"><span class="pic">${E.THEMES[t.theme].icon}</span><span class="tag">${E.THEMES[t.theme].name.toUpperCase()}</span><h3>${t.name}</h3><p>${{runner:'Sprint, jump and collect through a neon city.',arena:'Shoot waves in a glowing space arena.',quest:'Explore a mystic forest and hunt every coin.',survival:'Desert waves, rising pressure, boss energy.',racing:'Dodge traffic on a neon highway.'}[t.template]}</p><p class="muted">Enemies ${t.enemyCount} · Coins ${t.coinCount} · Win ${t.winScore}</p><button class="btn primary" data-tpl="${i}">Play & remix</button></article>`).join('');
 document.querySelectorAll('[data-tpl]').forEach(b=>b.onclick=()=>{cfg=E.sanitize(JSON.parse(JSON.stringify(E.TEMPLATES[+b.dataset.tpl])));cfg.id='game-'+Date.now().toString(36);syncForm();startGame();document.getElementById('play').scrollIntoView({behavior:'smooth'});});}
 function library(){try{return JSON.parse(localStorage.getItem('playforge-games')||'[]');}catch(e){return[];}}
-function renderLibrary(){const lib=library();$('libraryGrid').innerHTML=lib.length?lib.map((g,i)=>`<article class="card"><span class="tag">${E.THEMES[g.theme].name.toUpperCase()}</span><h3>${escapeHtml(g.name)}</h3><p class="muted">${g.template} · win ${g.winScore} · ${g.enemyCount} enemies</p><button class="btn primary" data-load="${i}">Load & play</button> <button class="btn ghost" data-del="${i}">Delete</button></article>`).join(''):'<article class="card"><h3>No games yet</h3><p>Create one in the studio and press Save game.</p></article>';
+function renderLibrary(){const lib=library();$('libraryGrid').innerHTML=lib.length?lib.map((g,i)=>`<article class="card"><span class="pic">${E.THEMES[g.theme].icon}</span><span class="tag">${E.THEMES[g.theme].name.toUpperCase()}</span><h3>${escapeHtml(g.name)}</h3><p class="muted">${g.template} · win ${g.winScore} · ${g.enemyCount} enemies</p><button class="btn primary" data-load="${i}">Load & play</button> <button class="btn ghost" data-del="${i}">Delete</button></article>`).join(''):'<article class="card"><h3>No games yet</h3><p>Create one in the studio and press Save game.</p></article>';
 document.querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{cfg=E.sanitize(lib[+b.dataset.load]);syncForm();startGame();});
 document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{lib.splice(+b.dataset.del,1);localStorage.setItem('playforge-games',JSON.stringify(lib));renderLibrary();});}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -106,7 +106,7 @@ document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{cfg[b.dataset.t]
 document.querySelectorAll('[data-cell]').forEach(b=>b.onclick=()=>{const c=b.dataset.cell;cfg.layout=cfg.layout.includes(c)?cfg.layout.filter(x=>x!==c):[...cfg.layout,c];syncForm();});
 $('clearLayout').onclick=()=>{cfg.layout=[];syncForm();};
 $('randomLayout').onclick=()=>{cfg.layout=[];for(let i=0;i<18;i++)cfg.layout.push(Math.floor(Math.random()*16)+':'+Math.floor(Math.random()*5));syncForm();};
-$('startBtn').onclick=startGame;$('heroPlay').onclick=()=>{startGame();document.getElementById('play').scrollIntoView({behavior:'smooth'});};$('navPlay').onclick=$('heroPlay').onclick;
+$('startBtn').onclick=startGame;
 $('pauseBtn').onclick=()=>{if(!game)return;game.state=game.state==='paused'?'playing':'paused';updateHud();};
 $('saveBtn').onclick=()=>{const lib=library().filter(g=>g.id!==cfg.id);lib.unshift(cfg);localStorage.setItem('playforge-games',JSON.stringify(lib.slice(0,30)));renderLibrary();msg('Saved to My Games.');};
 $('shareBtn').onclick=async()=>{history.replaceState(null,'','#g='+E.encode(cfg));await copyText(shareLink());msg('Share link copied. Anyone opening it gets your exact game rules.');};
@@ -115,3 +115,151 @@ $('importBtn').onclick=()=>{const g=E.decode($('importCode').value);if(g){cfg=g;
 addEventListener('keydown',e=>{keys[e.key]=true;if([' ','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key))e.preventDefault();if(e.key==='p'||e.key==='P')$('pauseBtn').click();});
 addEventListener('keyup',e=>keys[e.key]=false);
 document.querySelectorAll('[data-k]').forEach(b=>{const k=b.dataset.k;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true;});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false));});
+
+/* ================= Age-free Easy mode + global + AI + RAG ================= */
+let lang=localStorage.getItem('playforge-lang')||'en';
+if(!E.LANGS[lang])lang='en';
+function applyLang(){
+ document.documentElement.lang=lang;
+ document.documentElement.dir=E.LANGS[lang].dir;
+ document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=E.t(lang,el.dataset.i18n);});
+ document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=E.t(lang,el.dataset.i18nPh);});
+ $('langSel').value=lang;
+ localStorage.setItem('playforge-lang',lang);
+}
+$('langSel').innerHTML=Object.entries(E.LANGS).map(([k,v])=>`<option value="${k}">🌍 ${v.name}</option>`).join('');
+$('langSel').onchange=()=>{lang=$('langSel').value;applyLang();speak(E.t(lang,'voiceSteps'));};
+
+/* Voice guide: tap speaker, steps are read aloud. No reading needed. */
+function speak(text){
+ try{const u=new SpeechSynthesisUtterance(text);u.lang=E.LANGS[lang].voice;u.rate=.92;
+  speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){msg(text);}
+}
+$('voiceBtn').onclick=()=>speak(E.t(lang,'voiceSteps'));
+document.querySelectorAll('[data-speak]').forEach(b=>b.onclick=()=>speak(E.t(lang,b.dataset.speak)));
+
+/* Easy / Pro mode */
+function setMode(easy){
+ document.body.classList.toggle('easyMode',easy);
+ $('modeEasy').classList.toggle('on',easy);
+ $('modePro').classList.toggle('on',!easy);
+ localStorage.setItem('playforge-mode',easy?'easy':'pro');
+}
+$('modeEasy').onclick=()=>setMode(true);
+$('modePro').onclick=()=>{setMode(false);document.getElementById('studio').scrollIntoView({behavior:'smooth'});};
+setMode(localStorage.getItem('playforge-mode')!=='pro');
+
+/* 3-tap creation: world picture -> hero picture -> big play */
+$('worldGrid').innerHTML=Object.entries(E.THEMES).map(([k,v])=>
+ `<button type="button" class="pick" data-theme="${k}" role="option" aria-label="${v.name}">
+   <span class="pic" aria-hidden="true">${v.icon}</span><span class="nm">${v.name}</span></button>`).join('');
+$('heroGrid').innerHTML=Object.entries(E.HEROES).map(([k,v])=>
+ `<button type="button" class="pick heroPick" data-hero="${k}" role="option" aria-label="${v.name}">
+   <span class="pic" aria-hidden="true">${v.icon}</span><span class="nm">${v.name}</span></button>`).join('');
+window.syncPickers=function(){
+ document.querySelectorAll('[data-theme]').forEach(b=>{
+  const on=b.dataset.theme===cfg.theme;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
+ document.querySelectorAll('[data-hero]').forEach(b=>{
+  const on=b.dataset.hero===cfg.hero;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
+};
+document.querySelectorAll('[data-theme]').forEach(b=>b.onclick=()=>{
+ cfg.theme=b.dataset.theme;cfg.accent=E.THEMES[cfg.theme].accent;
+ cfg.template={neon:'runner',desert:'survival',forest:'quest',space:'arena',racing:'racing'}[cfg.theme];
+ cfg.name=E.THEMES[cfg.theme].name+' Game';cfg=E.sanitize(cfg);syncForm();speak(E.THEMES[cfg.theme].name);});
+document.querySelectorAll('[data-hero]').forEach(b=>b.onclick=()=>{
+ cfg.hero=b.dataset.hero;cfg=E.sanitize(cfg);syncForm();speak(E.HEROES[cfg.hero].name);});
+document.querySelectorAll('[data-feel]').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('[data-feel]').forEach(x=>x.classList.toggle('on',x===b));
+ const f=b.dataset.feel;
+ if(f==='easy')Object.assign(cfg,{difficulty:'easy',enemyCount:3,enemySpeed:1,health:5,coinCount:24,winScore:400,boss:false,hardcore:false});
+ if(f==='normal')Object.assign(cfg,{difficulty:'normal',enemyCount:6,enemySpeed:1.6,health:3,coinCount:22,winScore:600,boss:false,hardcore:false});
+ if(f==='hard')Object.assign(cfg,{difficulty:'hard',enemyCount:12,enemySpeed:2.4,health:3,hardcore:true});
+ if(f==='boss')Object.assign(cfg,{boss:true,enemyCount:8,health:4,shield:true});
+ cfg=E.sanitize(cfg);syncForm();});
+$('easyPlay').onclick=()=>{startGame();document.getElementById('play').scrollIntoView({behavior:'smooth'});};
+syncPickers();applyLang();
+
+/* AI Co-Creator: local parser + speak idea */
+const CHIPS=['🌲 forest, many coins, big boss','🚀 space shooting, shield','🏎️ fast racing game','😊 easy game for kids','🌵 desert survival, hard','🏙️ city night run, double jump'];
+$('ideaChips').innerHTML=CHIPS.map(c=>`<button type="button" class="chip">${c}</button>`).join('');
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{$('ideaText').value=c.textContent;$('ideaBtn').click();});
+function applyIdea(){
+ const r=E.parseIdea($('ideaText').value,cfg);cfg=r.config;syncForm();
+ $('ideaWhy').textContent='🤖 '+cfg.name+' · '+r.balance.label+' '+r.balance.score+'/100 · '+r.why.join(' · ');
+ startGame();document.getElementById('play').scrollIntoView({behavior:'smooth'});
+}
+$('ideaBtn').onclick=applyIdea;
+$('micBtn').onclick=()=>{
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){msg('🎤 Voice typing is not supported in this browser. Type or tap a chip.');return;}
+ const rec=new SR();rec.lang=E.LANGS[lang].voice;
+ rec.onresult=e=>{$('ideaText').value=e.results[0][0].transcript;applyIdea();};
+ rec.onerror=()=>msg('🎤 Could not hear. Try again or type.');
+ rec.start();msg('🎤 Listening… speak your game idea.');
+};
+
+/* Connect other AI: export prompt / import JSON / optional own endpoint */
+$('copyPromptBtn').onclick=async()=>{
+ await copyText(E.exportPrompt($('ideaText').value,cfg));
+ msg('📋 Prompt copied. Paste it in ChatGPT, Gemini, Claude or any AI, then paste its JSON answer here.');
+};
+$('aiImportBtn').onclick=()=>{
+ const g=E.importAIConfig($('aiImportText').value);
+ if(g){cfg=g;syncForm();startGame();msg('🤖 AI game imported: '+cfg.name);
+  document.getElementById('play').scrollIntoView({behavior:'smooth'});}
+ else msg('That AI answer did not contain valid PlayForge JSON. Ask the AI: return ONLY JSON.');
+};
+['aiEndpoint','aiModel','aiKey'].forEach(id=>{
+ $(id).value=localStorage.getItem('playforge-'+id)||'';
+ $(id).addEventListener('change',()=>localStorage.setItem('playforge-'+id,$(id).value.trim()));
+});
+$('aiConnectBtn').onclick=async()=>{
+ const endpoint=$('aiEndpoint').value.trim(),model=$('aiModel').value.trim()||'gpt-4o-mini',key=$('aiKey').value.trim();
+ if(!endpoint){msg('Add your AI endpoint first, or use Copy prompt (works with every AI, no key).');return;}
+ msg('🔌 Asking your AI…');
+ try{
+  const res=await fetch(endpoint,{method:'POST',
+   headers:Object.assign({'Content-Type':'application/json'},key?{Authorization:'Bearer '+key}:{}),
+   body:JSON.stringify({model,messages:[{role:'user',content:E.exportPrompt($('ideaText').value,cfg)}]})});
+  const data=await res.json();
+  const text=(data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content)||JSON.stringify(data);
+  const g=E.importAIConfig(text);
+  if(g){cfg=g;syncForm();startGame();msg('🤖 Your AI made: '+cfg.name);}
+  else msg('Your AI replied, but no valid game JSON was found. Try Copy prompt instead.');
+ }catch(e){msg('🔌 Could not reach that endpoint (network/CORS). Copy prompt works with every AI, no key needed.');}
+};
+
+/* RAG Game Brain */
+function extraGuides(){try{return JSON.parse(localStorage.getItem('playforge-guides')||'[]');}catch(e){return[];}}
+function kbCount(){$('kbCount').textContent='🧠 Game Brain knows '+(E.KB.length+extraGuides().length)+' guides ('+E.KB.length+' built-in + '+extraGuides().length+' yours).';}
+kbCount();
+function askBrain(){
+ const r=E.ragSearch($('brainQ').value,extraGuides());
+ $('brainAnswer').innerHTML=escapeHtml(r.answer)+
+  (r.sources.length?'<span class="src">📚 Sources: '+r.sources.map(s=>escapeHtml(s.section+' · '+s.title)).join(' | ')+'</span>':'');
+ speak(r.answer);
+}
+$('brainBtn').onclick=askBrain;
+$('brainQ').addEventListener('keydown',e=>{if(e.key==='Enter')askBrain();});
+$('addGuideBtn').onclick=()=>{
+ const title=$('guideTitle').value.trim(),text=$('guideText').value.trim();
+ if(!title||!text){msg('Write a guide title and text first.');return;}
+ const docs=extraGuides();
+ docs.push({id:'user-'+Date.now().toString(36),section:'Your guides',title,tags:title.toLowerCase(),text});
+ localStorage.setItem('playforge-guides',JSON.stringify(docs.slice(-200)));
+ $('guideTitle').value='';$('guideText').value='';kbCount();
+ msg('🧠 Game Brain learned: '+title);
+};
+$('exportTrainBtn').onclick=()=>{
+ const jsonl=E.trainingJSONL(library(),extraGuides());
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([jsonl],{type:'application/jsonl'}));
+ a.download='playforge-training.jsonl';a.click();
+ msg('⬇ Training JSONL exported: your games + guides, ready for LLM/RAG training.');
+};
+$('deploySteps').innerHTML=E.DEPLOY_STEPS.map(s=>'<li>'+escapeHtml(s.replace(/^\d+ · /,''))+'</li>').join('');
+
+/* PWA: offline + installable, low bandwidth */
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+ navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
