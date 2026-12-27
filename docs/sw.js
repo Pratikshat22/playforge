@@ -1,7 +1,7 @@
 /* PlayForge service worker: offline + low-bandwidth.
    Cache-first for the app shell; share links (#g=...) never hit network. */
-const CACHE = 'playforge-v5';
-const ASSETS = ['./', 'index.html', 'styles.css', 'engine.js', 'genres.js', 'genre-app.js', 'app.js', 'keyword.js', 'keyword-app.js',
+const CACHE = 'playforge-v6';
+const ASSETS = ['./', 'index.html', 'styles.css', 'engine.js', 'genres.js', 'genre-app.js', 'app.js', 'keyword.js', 'keyword-app.js', 'shell.js',
   'manifest.webmanifest', 'icon.svg',
   'assets/media-generation-cinematic-video-game-screensho-0-1c368201-9d31-473b-94c8-7e49c7fa116c.webp'];
 self.addEventListener('install', e => {

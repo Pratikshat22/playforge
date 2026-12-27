@@ -498,3 +498,176 @@ body{background:#04040c}
  .kwPageHead{grid-template-columns:minmax(0,1fr)}
  .kwChar{justify-self:start}
 }
+
+/* ===== App shell: one screen, bottom tabs, no endless scroll ===== */
+body.appShell{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+body.appShell .topbar{position:relative;flex:0 0 auto;flex-wrap:nowrap;gap:10px;
+ min-height:58px;padding:6px clamp(12px,3vw,28px)}
+body.appShell .brand{min-height:46px;font-size:17px;white-space:nowrap}
+body.appShell .logo{width:36px;height:36px}
+body.appShell .hudNav{margin-inline-start:auto}
+body.appShell .hudNav a{min-height:46px;padding:10px 11px}
+body.appShell .topTools{flex-wrap:nowrap;gap:7px}
+body.appShell .langWrap select{min-height:46px;padding:6px 8px;font-size:15px;max-width:132px}
+body.appShell .pill{min-height:46px;padding:8px 14px;font-size:15px;white-space:nowrap}
+body.appShell main.wrap{flex:1 1 auto;min-height:0;width:100%;max-width:none;
+ margin:0;padding:0;position:relative}
+body.appShell footer{display:none}
+.pfScreen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;
+ overscroll-behavior:contain;scrollbar-width:thin;
+ padding:16px clamp(14px,4vw,36px) 28px}
+.pfScreen>*{max-width:1180px;margin-inline:auto}
+.pfScreen[hidden]{display:none!important}
+#bottomNav{flex:0 0 auto;position:relative;z-index:40;display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ padding:6px max(8px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom));
+ background:rgba(5,5,18,.94);backdrop-filter:blur(18px);
+ border-top:1px solid rgba(255,255,255,.14)}
+#bottomNav button{min-height:58px;border:0;border-radius:16px;cursor:pointer;
+ background:transparent;color:#aeb6d6;font-size:12px;font-weight:900;
+ letter-spacing:.04em;display:flex;flex-direction:column;align-items:center;
+ justify-content:center;gap:2px}
+#bottomNav button span{font-size:23px;line-height:1}
+#bottomNav button.on{color:#fff;background:linear-gradient(145deg,rgba(0,229,255,.24),rgba(255,46,166,.24));
+ box-shadow:inset 0 0 0 1px rgba(125,237,255,.5)}
+body[data-screen="game"] #bottomNav{display:none}
+
+/* Keyword gate: exactly one viewport, never scrolls */
+#screen-home{overflow:hidden;padding:12px clamp(12px,3vw,28px)}
+#screen-home .kwGate{height:100%;min-height:0;margin:0;border-radius:26px}
+#screen-home .kwGateInner{padding:clamp(18px,4.5vh,52px) clamp(18px,4vw,56px);
+ max-width:860px;width:100%}
+#screen-home .kwAsk{font-size:clamp(42px,8.5vh,92px)}
+#screen-home .kwSub{margin-bottom:16px}
+#screen-home .kwChips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
+ padding:2px 2px 10px;margin:14px 0 8px;scrollbar-width:none;
+ -webkit-overflow-scrolling:touch}
+#screen-home .kwChips::-webkit-scrollbar{display:none}
+#screen-home .kwChip{flex:0 0 auto;min-height:52px}
+#screen-home .kwMsg{min-height:24px;margin-top:8px}
+
+/* Generated game: app shell with Play/Create/Deploy/AI tabs */
+#screen-game{padding:12px clamp(12px,3vw,28px) 92px}
+#screen-game .kwPage{margin:0;min-height:100%;display:flex;flex-direction:column}
+#screen-game .kwPageInner{flex:1;display:flex;flex-direction:column;
+ padding:clamp(16px,3vw,34px)}
+.kwPanel{min-width:0}
+.kwPanel[hidden]{display:none!important}
+#screen-game .kwCover{border-radius:20px;overflow:hidden}
+#screen-game .kwCover svg,#screen-game .kwCoverImg{height:min(27dvh,300px);
+ aspect-ratio:auto;object-fit:cover}
+#screen-game .kwPageHead{grid-template-columns:minmax(0,1fr) auto auto;margin-top:16px}
+#screen-game .kwPageHead h2{font-size:clamp(32px,6vh,62px)}
+#screen-game .kwChar{min-width:132px;padding:10px}
+#screen-game .kwChar svg{width:86px;height:86px}
+#screen-game .kwHud{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+#screen-game .kwHud span{flex:0 0 auto}
+.kwPlayRow{margin:8px 0}
+.kwPlayRow .btn{flex:1;min-height:66px;font-size:22px}
+.kwHubBtn{align-self:start}
+.kwDeployTitle{font-size:clamp(28px,5vh,44px);margin:0 0 8px;text-transform:uppercase}
+.kwDeployRow .btn{flex:1 1 200px;min-height:64px}
+.kwAiNote{margin-top:18px}
+#kwPageMsg{margin-top:auto;padding-top:14px}
+.kwTabBar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ padding:6px max(8px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom));
+ background:rgba(5,5,18,.95);backdrop-filter:blur(18px);
+ border-top:1px solid rgba(255,255,255,.16)}
+body[data-screen="game"] .kwTabBar{display:grid}
+.kwTabBar button{min-height:60px;border:0;border-radius:16px;cursor:pointer;
+ background:transparent;color:#aeb6d6;font-size:13px;font-weight:950;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.kwTabBar button span{font-size:24px;line-height:1}
+.kwTabBar button.on{color:#fff;
+ background:linear-gradient(145deg,hsla(var(--kwHue,265),90%,55%,.42),rgba(255,46,166,.3));
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+/* Embedded arena inside Play tab: compact, no duplicate giant headers */
+.kwPlaySlot .stage{margin:14px 0 0;border-radius:22px}
+.kwPlaySlot .stageChar,.kwPlaySlot .stageTools{display:none}
+.kwPlaySlot .stageHead{padding:16px 18px 4px}
+.kwPlaySlot .stageHead h2{font-size:clamp(26px,4.5vh,42px)}
+.kwPlaySlot #stageBody{margin:0 12px}
+.kwPlaySlot .section{padding:14px 0 0}
+.kwPlaySlot .bigHead{font-size:24px;margin-bottom:10px}
+
+/* Library / stage / create / AI / games screens */
+#screen-library .library{padding-top:4px}
+#screen-stage{padding:12px clamp(12px,3vw,28px) 24px}
+#screen-stage .stage{margin:0;min-height:100%}
+.pfPager{display:flex;align-items:center;justify-content:space-between;gap:12px;
+ margin:14px auto 22px;padding:10px;border-radius:18px;max-width:1180px;
+ background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14)}
+.pfPager[hidden]{display:none!important}
+.pfPageBtn{min-height:52px;padding:10px 20px;border-radius:999px;cursor:pointer;
+ border:1px solid rgba(125,237,255,.5);background:rgba(0,229,255,.1);
+ color:#fff;font-size:16px;font-weight:950;white-space:nowrap}
+.pfPageBtn:disabled{opacity:.32;cursor:default}
+.pfPageInfo{text-align:center;color:#c3c9e6;font-weight:800;font-size:15px;min-width:0}
+.pfPageInfo b{color:#fff}
+.shelf{margin:18px 0}
+.worldMapWrap{margin-top:20px}
+#screen-create .hero{margin-top:0;min-height:0}
+#screen-create .panel,#screen-ai .panel{margin:18px auto}
+#screen-games .section{padding-top:6px}
+
+@media(max-width:760px){
+ body.appShell .hudNav{display:none}
+ body.appShell .brand{font-size:15px;letter-spacing:.1em}
+ body.appShell .langTag{display:none}
+ body.appShell .langWrap select{max-width:104px;font-size:14px}
+ body.appShell #voiceBtn span{display:none}
+ body.appShell .pill{padding:8px 11px}
+ .pfScreen{padding:12px 12px 24px}
+ #screen-home{padding:10px}
+ #screen-home .kwGateInner{padding:18px}
+ #screen-home .kwEyebrow{font-size:11px;margin-bottom:6px}
+ #screen-home .kwAsk{font-size:clamp(40px,11vw,58px);margin-bottom:8px}
+ #screen-home .kwSub{font-size:17px;margin-bottom:14px}
+ #screen-home .kwForm{display:grid;grid-template-columns:minmax(0,1fr) 60px;gap:8px}
+ #screen-home .kwForm input{min-height:60px;font-size:18px;padding:12px 16px}
+ #screen-home .kwMic{min-width:60px;min-height:60px}
+ #screen-home .kwBuild{grid-column:1/-1;min-height:60px}
+ #screen-home .kwChip{min-height:50px;padding:8px 14px;font-size:16px}
+ #screen-home .kwGateTools .pill{min-height:48px}
+ #screen-game{padding:10px 10px 88px}
+ #screen-game .kwCover svg,#screen-game .kwCoverImg{height:22dvh}
+ #screen-game .kwPageHead{grid-template-columns:minmax(0,1fr) auto}
+ #screen-game .kwChar{display:none}
+ #screen-game .kwSub2{font-size:17px}
+ .pfPageBtn{padding:10px 14px}
+ .pfPageInfo{font-size:13px}
+}
+@media(max-height:700px){
+ #screen-home .kwEyebrow{display:none}
+ #screen-home .kwAsk{font-size:clamp(38px,8vh,64px)}
+ #screen-home .kwSub{font-size:17px;margin-bottom:12px}
+ #screen-home .kwChip{min-height:48px}
+ #screen-home .kwGateTools .pill{min-height:46px}
+}
+.pfSubTabs{position:sticky;top:-16px;z-index:20;display:flex;gap:8px;
+ overflow-x:auto;padding:12px 2px;margin:0 auto 8px;scrollbar-width:none;
+ background:linear-gradient(180deg,rgba(4,4,12,.96),rgba(4,4,12,.82));backdrop-filter:blur(14px)}
+.pfSubTabs::-webkit-scrollbar{display:none}
+.pfSubTabs button{flex:1 0 auto;min-height:54px;padding:11px 18px;border-radius:999px;
+ cursor:pointer;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);
+ color:#c3c9e6;font-size:16px;font-weight:950;white-space:nowrap}
+.pfSubTabs button.on{color:#fff;border-color:transparent;
+ background:linear-gradient(90deg,#00b8d9,#7c3aed,#ff2ea6)}
+.pfSubPanel{min-width:0}
+.pfSubPanel[hidden]{display:none!important}
+#screen-library .libHead{margin-bottom:2px}
+#screen-library .libTitle{font-size:clamp(30px,5vh,48px)}
+#screen-create .hero{padding:26px clamp(18px,4vw,40px);min-height:0}
+#screen-create .hero h1{font-size:clamp(36px,6vh,62px)}
+/* Once a generated game is playing, cover/title give the arena the screen. */
+.kwPanel[data-panel="play"]:has(.stage:not([hidden])) .kwCover,
+.kwPanel[data-panel="play"]:has(.stage:not([hidden])) .kwSub2,
+.kwPanel[data-panel="play"]:has(.stage:not([hidden])) #kwHow,
+.kwPanel[data-panel="play"]:has(.stage:not([hidden])) .kwHud{display:none}
+.kwPanel[data-panel="play"]:has(.stage:not([hidden])) .kwPageHead{margin-top:2px}
+@media(max-width:760px){
+ .pfSubTabs{top:-12px}
+ .pfSubTabs button{min-height:50px;padding:10px 14px;font-size:15px}
+ #screen-create .heroCard{display:none}
+}
